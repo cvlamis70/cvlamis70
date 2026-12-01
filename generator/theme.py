@@ -11,7 +11,7 @@ LEVELS = ["#19202B", "#14385F", "#1F5B99", "#3A86D6", "#8DC0F7"]  # contribution
 EASE = "cubic-bezier(.16,1,.3,1)"
 LEAD = .35             # how long a card moves before what is inside it starts
 SNAKE, SNAKE_HEAD = "#39D353", "#9BF0A8"   # body, head
-SNAKE_STEP = .2        # seconds per cell; a larger number is a slower snake
+SNAKE_STEP = .3        # seconds per cell; a larger number is a slower snake
 WORD_SPACE = 1.22      # Manrope's own word space is narrow
 
 FONTS = {  # style: (file in assets/fonts, weight)
