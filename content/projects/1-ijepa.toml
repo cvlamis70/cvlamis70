@@ -1,4 +1,4 @@
 title = "Enhancing I-JEPA with Counterfactual Image Synthesis and Online Data Curation"
 kind = "MSc thesis"
-description = "Extended I-JEPA self-supervised learning framework with Online Data Curation and Counterfactual Image Synthesis modular components in medical imaging for **Chest X-ray abnormality detection**. The corresponding components were introduced to alleviate the redundancy and imbalance issues towards certain visual patterns that are reflected within the learned representations and encourage acquisition invariance in the learned representations."
+description = "Extended I-JEPA self-supervised learning framework with Online Data Curation and Counterfactual Image Synthesis modular components for the downstream task of **Chest X-ray abnormality detection**. The additional components aimed at alleviating the redundancy and imbalance issues towards certain visual patterns that are reflected within the learned representations and encourage acquisition invariance in the learned representations."
 tags = ["PyTorch", "Pandas", "Seaborn", "Matplotlib", "DDP"]
