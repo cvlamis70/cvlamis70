@@ -1,0 +1,8 @@
+title = "Bloglet"
+kind = "Personal project"
+description = "Built a **full-stack blog web application** using Python, Django and PostgreSQL for the backend functionality and TypeScript, JavaScript, React, HTML and CSS for the frontend functionality. Developed functionality where users can register, login and write, edit and delete their own blog posts as well as interact with other blog posts by liking and commenting on them. Developed extensive unit tests for database and non-database tests using the Python unittest library. Developed a CI/CD pipeline using GitHub workflows and Vercel that runs the entire test suite against a PostgreSQL service container on different Python versions and checks that the frontend is up to date and finally deploys it to Vercel."
+tags = ["Django", "PostgreSQL", "React", "TypeScript", "JavaScript", "HTML", "CSS", "Vite", "Vercel"]
+links = [
+  { label = "Code", logo = "github", url = "https://github.com/cvlamis70/personal-blog" },
+  { label = "Live demo", url = "https://personal-blog-pied-eight.vercel.app/" },
+]

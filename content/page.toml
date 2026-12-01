@@ -1,0 +1,25 @@
+# Order of the sections on the page. "section" is a module in generator/sections/.
+# "file" is the text it shows (default: <section>.toml). Delete or move a block to change the page.
+[[sections]]
+section = "banner"
+file = "profile.toml"
+
+[[sections]]
+section = "links"
+
+[[sections]]
+section = "about"
+
+[[sections]]
+section = "contributions"
+
+[[sections]]
+section = "stack"
+
+[[sections]]
+section = "projects"
+
+# To add a section without any Python, create content/education.toml (see generator/README.md) and add:
+# [[sections]]
+# section = "entries"
+# file = "education.toml"

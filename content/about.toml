@@ -1,0 +1,12 @@
+# **Double stars** make a phrase blue.
+title = "About me"
+text = "I'm Konstantinos, an aspiring AI/ML Engineer primarily enthusiastic about Deep Learning and AI for Medical Imaging. I enjoy building and training models from scratch, and my recent work applies self-supervised learning for the pre-training of deep learning models in medical imaging."
+
+[[rows]]
+text = "For my MSc thesis I extended Meta's **I-JEPA** self-supervised learning framework and pre-trained a Vision Transformer on **750K chest X-rays** with multi-GPU training using the proposed framework."
+
+[[rows]]
+text = "MSc from Imperial College London and a First Class BSc from Newcastle University"
+
+[[rows]]
+text = "**Open to AI / Machine Learning Engineer and Software Engineer roles**"

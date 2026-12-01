@@ -1,0 +1,61 @@
+# logo: a file in assets/logos/ (.svg or .png, name without the ending)
+title = "Tech stack"
+
+[[groups]]
+name = "Languages"
+tools = [
+  { name = "Python", logo = "python" },
+  { name = "Java", logo = "java" },
+  { name = "C", logo = "c" },
+  { name = "TypeScript", logo = "typescript" },
+  { name = "JavaScript", logo = "javascript" },
+  { name = "HTML", logo = "html5" },
+  { name = "CSS", logo = "css3" },
+]
+
+[[groups]]
+name = "AI and machine learning"
+tools = [
+  { name = "PyTorch", logo = "pytorch" },
+  { name = "scikit-learn", logo = "scikitlearn" },
+  { name = "XGBoost", logo = "xgboost" },
+  { name = "Hugging Face Transformers", logo = "huggingface" },
+]
+
+[[groups]]
+name = "Data"
+tools = [
+  { name = "NumPy", logo = "numpy" },
+  { name = "Pandas", logo = "pandas" },
+  { name = "Matplotlib", logo = "matplotlib" },
+  { name = "Seaborn", logo = "seaborn" },
+  { name = "PostgreSQL", logo = "postgresql" },
+  { name = "MySQL", logo = "mysql" },
+]
+
+[[groups]]
+name = "Web"
+tools = [
+  { name = "Django", logo = "django" },
+  { name = "Flask", logo = "flask" },
+  { name = "React", logo = "react" },
+  { name = "Vite", logo = "vitejs" },
+]
+
+[[groups]]
+name = "DevOps"
+tools = [
+  { name = "Docker", logo = "docker" },
+  { name = "Kubernetes", logo = "kubernetes" },
+  { name = "GitHub Actions", logo = "githubactions" },
+  { name = "GitLab CI", logo = "gitlab" },
+  { name = "Vercel", logo = "vercel" },
+]
+
+[[groups]]
+name = "Tools"
+tools = [
+  { name = "Git", logo = "git" },
+  { name = "GitHub", logo = "github" },
+  { name = "GitLab", logo = "gitlab" },
+]

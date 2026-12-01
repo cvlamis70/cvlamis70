@@ -1,0 +1,21 @@
+# logo: a file in assets/logos/
+
+[[links]]
+label = "LinkedIn"
+logo = "linkedin"
+url = "https://www.linkedin.com/in/konstantinos-vlamis-432189315/"
+
+[[links]]
+label = "Email"
+logo = "gmail"
+url = "mailto:cgvlamis@gmail.com"
+
+[[links]]
+label = "Portfolio"
+logo = "portfolio"
+url = "https://www.konstantinosvlamis.com/"
+
+[[links]]
+label = "Résumé"
+logo = "resume"
+url = "https://www.konstantinosvlamis.com/resume.pdf"

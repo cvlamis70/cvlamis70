@@ -1,0 +1,4 @@
+title = "Real-Time Acute Kidney Injury Detection System"
+kind = "MSc group project"
+description = "Collaborated with three fellow students to develop an **Acute Kidney Injury detection system** in Python that reads patient admissions, discharges, blood test results and runs an XGBoost model at inference to predict Acute Kidney Injury from the engineered features of each patient's history of results. Containerised the entire system using Docker and deployed it on a Kubernetes cluster for real-time monitoring. Includes a dedicated pytest test suite for database and non-database tests."
+tags = ["Python", "XGBoost", "PostgreSQL", "Docker", "Kubernetes", "GitLab CI"]

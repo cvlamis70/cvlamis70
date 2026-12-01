@@ -1,16 +1,11 @@
-## Hi there 👋
-
-<!--
-**cvlamis70/cvlamis70** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<!-- Made by generator/build.py from the files in content/. Do not edit by hand. -->
+<p align="center">
+<picture><source media="(max-width: 640px)" srcset="cards/banner-mobile.svg"><img src="cards/banner.svg" width="100%" align="top" alt="Konstantinos Vlamis. Aspiring AI/ML Engineer."></picture>
+<a href="https://www.linkedin.com/in/konstantinos-vlamis-432189315/"><picture><source media="(max-width: 640px)" srcset="cards/link-1-mobile.svg"><img src="cards/link-1.svg" width="25%" align="top" alt="LinkedIn"></picture></a><a href="mailto:cgvlamis@gmail.com"><picture><source media="(max-width: 640px)" srcset="cards/link-2-mobile.svg"><img src="cards/link-2.svg" width="25%" align="top" alt="Email"></picture></a><a href="https://www.konstantinosvlamis.com/"><picture><source media="(max-width: 640px)" srcset="cards/link-3-mobile.svg"><img src="cards/link-3.svg" width="25%" align="top" alt="Portfolio"></picture></a><a href="https://www.konstantinosvlamis.com/resume.pdf"><picture><source media="(max-width: 640px)" srcset="cards/link-4-mobile.svg"><img src="cards/link-4.svg" width="25%" align="top" alt="Résumé"></picture></a>
+<picture><source media="(max-width: 640px)" srcset="cards/about-mobile.svg"><img src="cards/about.svg" width="100%" align="top" alt="About me"></picture>
+<picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/cvlamis70/cvlamis70/output/contributions-mobile.svg"><img src="https://raw.githubusercontent.com/cvlamis70/cvlamis70/output/contributions.svg" width="100%" align="top" alt="Contributions"></picture>
+<picture><source media="(max-width: 640px)" srcset="cards/stack-mobile.svg"><img src="cards/stack.svg" width="100%" align="top" alt="Tech stack"></picture>
+<picture><source media="(max-width: 640px)" srcset="cards/projects-mobile.svg"><img src="cards/projects.svg" width="100%" align="top" alt="Featured projects"></picture>
+<a href="https://github.com/cvlamis70/personal-blog"><picture><source media="(max-width: 640px)" srcset="cards/projects-3-bloglet-1-mobile.svg"><img src="cards/projects-3-bloglet-1.svg" width="50%" align="top" alt="Bloglet: Code"></picture></a><a href="https://personal-blog-pied-eight.vercel.app/"><picture><source media="(max-width: 640px)" srcset="cards/projects-3-bloglet-2-mobile.svg"><img src="cards/projects-3-bloglet-2.svg" width="50%" align="top" alt="Bloglet: Live demo"></picture></a>
+<picture><source media="(max-width: 640px)" srcset="cards/projects-part2-mobile.svg"><img src="cards/projects-part2.svg" width="100%" align="top" alt="Synthetic Data for Lung Cancer Classification"></picture>
+</p>
