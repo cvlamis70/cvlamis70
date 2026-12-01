@@ -1,4 +1,4 @@
-# Redraws the contribution card every day and publishes it to the "output" branch.
+# Redraws the contribution card every day, and when its sources change, and publishes it to the "output" branch.
 # If GitHub's data is missing or wrong this fails, and the last good images stay online.
 name: Contributions
 
@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+  push: # so the card exists from the first push, and design changes show at once
+    branches: [main]
+    paths: ["generator/**", "content/contributions.toml", "assets/fonts/**", "requirements.txt", ".github/workflows/contributions.yml"]
 
 permissions:
   contents: write # to push to the "output" branch
