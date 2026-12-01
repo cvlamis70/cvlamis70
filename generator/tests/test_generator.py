@@ -7,6 +7,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 from generator import ROOT, BuildError, build, contributions as C
 from generator.text import plain, width, wrap
@@ -159,6 +160,18 @@ class Streaks(unittest.TestCase):
             with self.assertRaises(BuildError):
                 C.validate(total, days)
         C.validate(0, year())
+
+
+class PublicData(unittest.TestCase):
+    def test_asks_for_fresh_data(self):
+        seen = []
+
+        def reply(url, data, headers):
+            seen.append(headers)
+            return {"total": {"lastYear": 3}, "contributions": [{"date": "2026-12-01", "count": 3, "level": 1}]}
+        with mock.patch.object(C, "get", reply):
+            self.assertEqual(C.fetch_public("someone")[0], 3)
+        self.assertEqual([h["Cache-Control"] for h in seen], ["no-cache"] * 2)
 
 
 class Snake(unittest.TestCase):

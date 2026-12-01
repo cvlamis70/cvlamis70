@@ -47,8 +47,8 @@ def fetch(login, token):
 
 
 def fetch_public(login):
-    """The same from a public copy of GitHub's data, for use without a token."""
-    base, head = f"https://github-contributions-api.jogruber.de/v4/{login}?y=", {"User-Agent": "profile-readme"}
+    """The same from a public copy of GitHub's data, for use without a token. Without no-cache it can be an hour old."""
+    base, head = f"https://github-contributions-api.jogruber.de/v4/{login}?y=", {"User-Agent": "profile-readme", "Cache-Control": "no-cache"}
     last, every = get(base + "last", None, head), get(base + "all", None, head)
     year = {d["date"]: (d["count"], d["level"]) for d in last["contributions"]}
     days = {d["date"]: d["count"] for d in every["contributions"] if d["date"] <= max(year)}
