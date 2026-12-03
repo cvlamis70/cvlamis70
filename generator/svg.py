@@ -115,12 +115,9 @@ class Svg:
         self.line(L.x, 59, L.inner, .2)
         return 87
 
-    def rise(self, inner, delay=0.0, wave=None):
+    def rise(self, inner, delay=0.0):
         """Settles upwards once, so a row of logos arrives one after another."""
         self.rule(f"@keyframes rise{{from{{opacity:0;transform:translateY(16px)}}}}.rise{{animation:rise .7s {T.EASE} backwards}}")
-        if wave is not None:  # afterwards a small hop passes along the row, every few seconds
-            self.rule("@keyframes hop{0%,92%,100%{transform:none}96%{transform:translateY(-5px)}}.hop{animation:hop 7s ease-in-out infinite}")
-            inner = f'<g class="hop" style="animation-delay:{wave * .07:.2f}s">{inner}</g>'
         self.add(f'<g class="rise" style="animation-delay:calc(var(--d) + {self.base + delay:.2f}s)">{inner}</g>')
 
     def chips(self, x, y, names, logos, max_w, size=13.5):

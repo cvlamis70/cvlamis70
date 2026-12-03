@@ -32,7 +32,7 @@ def render(c, L):
                 def face():
                     svg.logo(t["logo"], x + (tile - icon) / 2, ty + 11, icon)
                     svg.paragraph(x + 2, ty + icon + 26, t["name"], tsize(t), 15, tile - 4, "label", T.TEXT, True)
-                svg.rise(svg.captured(face), .15 + count * .035, count)
+                svg.rise(svg.captured(face), .15 + count * .035)
                 count += 1
             ty += rh
         y = max(ty + 4, top + 18 * lines + 20)

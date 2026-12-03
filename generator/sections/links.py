@@ -24,6 +24,6 @@ def render(c, L):
                 lx = x + (bw - 38 - width(label, "label", size)) / 2
                 svg.logo(link["logo"], lx, 17, 28)
                 svg.text(lx + 38, 36.5, label, "label", size, T.WHITE)
-        svg.rise(svg.captured(face), .1, i)
+        svg.rise(svg.captured(face), .1)
         out.append(Panel(f"link-{i + 1}", label, svg, link["url"], f"{n(100 / k)}%"))
     return out
