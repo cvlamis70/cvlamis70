@@ -15,7 +15,7 @@ ONE = dt.timedelta(days=1)
 DAY = dt.date.fromisoformat
 
 
-# ------------------------------------------------------------- data
+# --- data ---
 def get(*request):
     with urllib.request.urlopen(urllib.request.Request(*request), timeout=60) as r:
         return json.load(r)
@@ -82,8 +82,9 @@ def span(run, today):
     return one(run[1]) if run[1] == run[2] else f"{one(run[1])} – {one(run[2])}"
 
 
-# ------------------------------------------------------------- snake
+# --- snake ---
 LENGTH = 5
+WAVE = .3, 1.2, .6  # the calendar fills in week by week: wait after the heading, time to sweep the year, time for one week to settle
 
 
 def place(year, weeks):
@@ -155,9 +156,15 @@ def draw_calendar(svg, year, x, y, w, weeks):
                 svg.text(lx, y + block * (8 * pitch + label_gap), f"{DAY(d):%b}", "label", 12, T.MUTED)
 
     svg.define(f'<rect id="cell" width="{n(size)}" height="{n(size)}" rx="2"/>')
+    week = {}  # column: its cells, so that each week can enter on its own
     for c in level:
         px, py = pos(c)
-        svg.add(f'<use href="#cell" x="{n(px)}" y="{n(py)}" fill="{T.LEVELS[0]}"/>')
+        week.setdefault(c[0], []).append(f'<use href="#cell" x="{n(px)}" y="{n(py)}" fill="{T.LEVELS[0]}"/>')
+    wait, sweep, settle = WAVE
+    starts = lambda col: svg.base + wait + sweep * max(col, 0) / cols
+    snake_starts = starts(cols) + settle   # once the last week has landed
+    svg.rule(f"@keyframes wave{{from{{opacity:0;transform:translateY(8px)}}}}.w{{animation:wave {settle}s {T.EASE} backwards}}")
+    snake = []
 
     food = [c for c, l in level.items() if l]
     path = route(food, cols, rows)
@@ -170,11 +177,11 @@ def draw_calendar(svg, year, x, y, w, weeks):
         when = {}
         for i, c in enumerate(path):
             when.setdefault(c, i)
-        svg.rule(f".e{{animation:0s linear infinite;animation-duration:{seconds:.1f}s}}")
+        svg.rule(f".e{{animation:0s linear infinite;animation-duration:{seconds:.1f}s;animation-delay:calc(var(--d) + {snake_starts:.2f}s)}}")
         for k, c in enumerate(food):
             a, (px, py) = pct(when[c]), pos(c)
             svg.css.append(f"@keyframes e{k}{{0%,{a:.2f}%{{opacity:1}}{a + .01:.2f}%,{refill:.2f}%{{opacity:0}}100%{{opacity:1}}}}.e{k}{{animation-name:e{k}}}")
-            svg.add(f'<use class="e e{k}" href="#cell" x="{n(px)}" y="{n(py)}" fill="{T.LEVELS[level[c]]}"/>')
+            week[c[0]].append(f'<use class="e e{k}" href="#cell" x="{n(px)}" y="{n(py)}" fill="{T.LEVELS[level[c]]}"/>')
         keys = []
         for i, c in enumerate(path):
             turn = i in (0, steps) or (path[i + 1][0] - c[0], path[i + 1][1] - c[1]) != (c[0] - path[i - 1][0], c[1] - path[i - 1][1])
@@ -187,12 +194,16 @@ def draw_calendar(svg, year, x, y, w, weeks):
         for i in reversed(range(LENGTH)):
             inset = size * .04 * i
             s = size - 2 * inset
-            svg.add(f'<g class="s" style="animation-delay:{i * step:.1f}s"><rect x="{n(inset)}" y="{n(inset)}" width="{n(s)}" height="{n(s)}" rx="2" '
-                    f'fill="{T.SNAKE if i else T.SNAKE_HEAD}"/></g>')
+            snake.append(f'<g class="s" style="animation-delay:calc(var(--d) + {snake_starts + i * step:.2f}s)"><rect x="{n(inset)}" y="{n(inset)}" width="{n(s)}" height="{n(s)}" rx="2" '
+                         f'fill="{T.SNAKE if i else T.SNAKE_HEAD}"/></g>')
+    for col in sorted(week):
+        svg.add(f'<g class="w" style="animation-delay:calc(var(--d) + {starts(col):.2f}s)">{"".join(week[col])}</g>')
+    if snake:  # it waits at the start of the first week, so it arrives with it
+        svg.add(f'<g class="w" style="animation-delay:calc(var(--d) + {starts(-1):.2f}s)">{"".join(snake)}</g>')
     return pos((0, rows - 1))[1] + size
 
 
-# ------------------------------------------------------------- section
+# --- section ---
 def draw(c, total, year, days, L):
     today = max(year)
     now, best = streaks(days, today)
