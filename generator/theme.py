@@ -1,5 +1,5 @@
 """Every colour, size and timing used by the page. Change the look here."""
-BG = "#000000"
+BG = "#000000"          # dark text on blue buttons
 PANEL, EDGE = "#0B0E13", "#242B36"   # section panels
 CHIP, RULE = "#161C26", "#222935"   # tags and tiles, dividing lines
 TEXT = "#E6E6E6"
@@ -23,7 +23,7 @@ FONTS = {  # style: (file in assets/fonts, weight)
 }
 
 
-SIDE, GAP, RADIUS = 16, 7, 12   # black margin around panels, half the space between them, corner radius
+SIDE, GAP, RADIUS = 16, 7, 12   # empty margin around panels, half the space between them, corner radius
 
 
 class Layout:

@@ -164,8 +164,8 @@ class Svg:
         if css:
             css = f":root{{--d:{self.lead:.2f}s}}" + css
             css += "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
-        # the black reaches past the edges, so rounding to whole pixels never shows the page behind
+        # no background of its own: around the card, the visitor's page shows through
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(self.w)}" height="{n(self.h)}" viewBox="0 0 {n(self.w)} {n(self.h)}" preserveAspectRatio="none" role="img">'
                 f'<title>{escape(alt)}</title><style>{css}</style><defs>{"".join(self.defs)}</defs>'
-                f'<rect x="-9" y="-9" width="{n(self.w + 18)}" height="{n(self.h + 18)}" fill="{T.BG}"/>{body}</svg>\n')
+                f'{body}</svg>\n')
 
