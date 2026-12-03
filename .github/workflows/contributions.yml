@@ -1,10 +1,10 @@
-# Redraws the contribution card every day, and on every push to main, and publishes it to the "output" branch.
+# Redraws the contribution card three times a day, and on every push to main, and publishes it to the "output" branch.
 # If GitHub's data is missing or wrong this fails, and the last good images stay online.
 name: Contributions
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3,11,19 * * *" # 03:17, 11:17 and 19:17 UTC - note that GitHub may start these late or skip one
   workflow_dispatch:
   push: # any push: new commits change the total, whichever files they touch
     branches: [main]

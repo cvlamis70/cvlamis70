@@ -61,4 +61,4 @@ python -m http.server 8765
 
 Then open <http://localhost:8765/preview/index.html>.
 
-The contribution section is separate: the **Contributions** workflow redraws it every day, and on every push to `main`, and publishes it to the `output` branch.
+The contribution section is separate: the **Contributions** workflow redraws it three times a day (03:17, 11:17 and 19:17 UTC), and on every push to `main`, and publishes it to the `output` branch.
